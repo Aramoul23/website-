@@ -1,0 +1,86 @@
+==================================================
+GUIDE DE GESTION DES IMAGES RAMSYS SCHOOL (FAQ)
+==================================================
+
+Ce guide est conçu pour vous aider à modifier, ajouter ou supprimer des images sur le site internet de Ramsys School, même si vous n'avez pas de connaissances en programmation.
+
+--------------------------------------------------
+OÙ SONT STOCKÉES LES IMAGES ?
+--------------------------------------------------
+Toutes les images du site sont stockées dans le dossier :
+Dossier du projet > public > images
+
+C'est ici que vous devez glisser-déposer vos nouvelles photos.
+
+--------------------------------------------------
+COMMENT REMPLACER UNE IMAGE EXISTANTE ? (La méthode la plus simple)
+--------------------------------------------------
+Si vous voulez juste changer la grande photo d'accueil par exemple :
+
+1. Trouvez la nouvelle photo que vous voulez utiliser.
+2. Renommez votre nouvelle photo EXACTEMENT avec le même nom que l'ancienne (par exemple : "hero-bg.jpg").
+3. Allez dans le dossier "public/images/".
+4. Supprimez l'ancienne photo "hero-bg.jpg".
+5. Collez votre nouvelle photo "hero-bg.jpg" à la place.
+6. C'est tout ! Le site se mettra à jour automatiquement.
+
+--------------------------------------------------
+COMMENT AJOUTER UNE NOUVELLE IMAGE PROPREMENT ?
+--------------------------------------------------
+Si vous ajoutez une nouvelle image avec un nouveau nom (ex: "nouvelle-photo.jpg") :
+
+1. Mettez "nouvelle-photo.jpg" dans le dossier "public/images/".
+2. Ouvrez le fichier de configuration : "src/config/images.js" avec un éditeur de texte.
+3. Repérez l'endroit où vous voulez l'ajouter.
+4. Modifiez le texte. 
+   Par exemple, pour le fond d'écran (hero), changez :
+   hero: "images/hero-bg.jpg"
+   en :
+   hero: "images/nouvelle-photo.jpg"
+
+5. Sauvegardez le fichier. Le site affichera votre nouvelle image !
+
+--------------------------------------------------
+QUELLE TAILLE ET QUEL FORMAT UTILISER ?
+--------------------------------------------------
+Format recommandé : 
+- .JPG (idéal pour les vraies photos)
+- .WEBP (meilleur format moderne, très léger, très rapide)
+- Évitez le .PNG pour les grandes photos (trop lourd), utilisez-le uniquement pour les logos avec fond transparent.
+
+Tailles recommandées :
+- Grande bannière d'accueil (Hero) : 1920x1080 pixels
+- Photos des cycles (Primaire, CEM, etc.) : 800x600 pixels
+- Photos d'actualités : 800x600 pixels
+
+--------------------------------------------------
+COMMENT OPTIMISER LES IMAGES AVANT DE LES METTRE SUR LE SITE ?
+--------------------------------------------------
+Des images trop lourdes ralentiront votre site !
+Avant d'ajouter une photo, allez sur un site gratuit comme :
+👉 https://tinypng.com/
+👉 https://squoosh.app/
+
+Glissez votre photo, laissez le site la compresser (réduire son "poids" en Mo/Ko sans perdre en qualité visuelle), téléchargez-la, puis mettez-la dans le dossier "public/images/".
+Une bonne photo pour le web doit peser moins de 300 Ko (Kilooctets).
+
+--------------------------------------------------
+ QUE FAIRE SI UNE IMAGE NE S'AFFICHE PAS ? (Box vide ou cassée)
+--------------------------------------------------
+Vérifiez ces 3 erreurs très communes :
+1. Majuscules/Minuscules : "Photo.JPG" et "photo.jpg" ne sont pas pareils pour un site web. Nommez toujours vos fichiers en minuscules sans espaces (utilisez des tirets "-").
+2. Vérifiez "src/config/images.js" : Avez-vous oublié une virgule ou des guillemets ? 
+3. Êtes-vous sûr que l'image est bien placée dans le dossier "public/images/" ?
+
+--------------------------------------------------
+COMMENT TESTER APRÈS AVOIR CHANGÉ UNE IMAGE ?
+--------------------------------------------------
+Si le site est déjà en ligne, il faudra le re-compiler.
+1. Ouvrez votre terminal (l'écran texte de commandes).
+2. Tapez la commande : npm run build
+3. Cela va créer la nouvelle version du site avec vos images dans le dossier "dist".
+
+--------------------------------------------------
+RÈGLE D'OR
+--------------------------------------------------
+Ne touchez jamais aux fichiers .jsx compliqués. Toutes les images se gèrent uniquement dans le fichier simple : "src/config/images.js" !
